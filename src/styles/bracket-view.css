@@ -1,0 +1,154 @@
+.bracket-view-container {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.bracket-wrapper {
+  position: relative;
+  background: var(--card-bg);
+  border-radius: 8px;
+  padding: 24px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  min-height: 400px;
+}
+
+.connector-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.connector-line {
+  stroke: var(--accent-color);
+  stroke-width: 2;
+  fill: none;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+
+.bracket-rounds {
+  display: flex;
+  gap: 48px;
+  position: relative;
+  z-index: 2;
+  min-width: max-content;
+  padding: 24px 0;
+}
+
+.bracket-round {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 220px;
+}
+
+.round-title {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 0 0 8px 0;
+  border-bottom: 2px solid var(--border-color);
+}
+
+.round-matches {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  justify-content: space-around;
+}
+
+.match-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.bracket-champion {
+  background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(76, 175, 80, 0.1) 100%);
+  border: 2px solid var(--accent-color);
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+}
+
+.champion-title {
+  margin: 0 0 16px 0;
+  font-size: 24px;
+  color: var(--text-primary);
+}
+
+.champion-card {
+  background: var(--card-bg);
+  padding: 20px;
+  border-radius: 8px;
+  border: 2px solid var(--accent-color);
+}
+
+.champion-name {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--accent-color);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Responsive bracket for mobile */
+@media (max-width: 768px) {
+  .bracket-wrapper {
+    padding: 16px;
+    min-height: 300px;
+  }
+
+  .bracket-rounds {
+    gap: 32px;
+  }
+
+  .bracket-round {
+    gap: 12px;
+    min-width: 180px;
+  }
+
+  .round-title {
+    font-size: 12px;
+  }
+
+  .round-matches {
+    gap: 16px;
+  }
+
+  .bracket-champion {
+    padding: 20px;
+  }
+
+  .champion-title {
+    font-size: 20px;
+  }
+
+  .champion-name {
+    font-size: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .bracket-rounds {
+    gap: 24px;
+  }
+
+  .bracket-round {
+    min-width: 150px;
+  }
+
+  .round-matches {
+    gap: 12px;
+  }
+}

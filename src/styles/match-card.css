@@ -1,0 +1,136 @@
+.match-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--card-bg);
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  overflow: hidden;
+  min-width: 200px;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.match-card.match-pending {
+  border-color: var(--border-color);
+}
+
+.match-card.match-complete {
+  border-color: var(--accent-color);
+  background: linear-gradient(135deg, var(--card-bg) 0%, rgba(76, 175, 80, 0.05) 100%);
+}
+
+.match-card.match-empty {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.match-team {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.match-card.match-pending .match-team:hover:not(.team-bye) {
+  background: rgba(76, 175, 80, 0.1);
+}
+
+.match-team-1 {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.match-team.team-bye {
+  opacity: 0.6;
+  cursor: default;
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.match-team.team-bye:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.match-team.team-winner {
+  background: rgba(76, 175, 80, 0.15);
+  font-weight: 600;
+}
+
+.team-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-primary);
+  flex: 1;
+  word-break: break-word;
+  min-width: 0;
+}
+
+.winner-badge {
+  background: #4caf50;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-left: 8px;
+  flex-shrink: 0;
+}
+
+.match-divider {
+  height: 0;
+}
+
+.btn-reset-match {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  background: rgba(244, 67, 54, 0.9);
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.match-card.match-complete:hover .btn-reset-match {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.btn-reset-match:hover {
+  background: rgba(244, 67, 54, 1);
+  transform: scale(1.1);
+}
+
+.btn-reset-match:active {
+  transform: scale(0.95);
+}
+
+@media (max-width: 640px) {
+  .match-card {
+    min-width: 160px;
+  }
+
+  .match-team {
+    padding: 12px;
+  }
+
+  .team-label {
+    font-size: 13px;
+  }
+
+  .winner-badge {
+    padding: 1px 6px;
+    font-size: 11px;
+  }
+}
